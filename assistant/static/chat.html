@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد الزراعة الذكية 🌱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #2d5a3f 0%, #1a472a 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chat-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+        
+        .header-info {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .session-info {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+        }
+        
+        .message-count {
+            background: #FFC107;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-right: 5px;
+        }
+        
+        .chat-messages {
+            height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message.user {
+            align-items: flex-start;
+        }
+        
+        .message.bot {
+            align-items: flex-end;
+        }
+        
+        .message-content {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        
+        .message.user .message-content {
+            background: #2d5a3f;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 5px;
+            padding: 0 10px;
+        }
+        
+        .chat-input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #messageInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #messageInput:focus {
+            border-color: #2d5a3f;
+        }
+        
+        #sendBtn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #2d5a3f 0%, #1a472a 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        #sendBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(45, 90, 63, 0.4);
+        }
+        
+        #sendBtn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+        }
+        
+        .loading-dots {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #2d5a3f;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .quick-btn {
+            padding: 8px 15px;
+            background: #f0f7f1;
+            border: 1px solid #2d5a3f;
+            border-radius: 20px;
+            color: #2d5a3f;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .quick-btn:hover {
+            background: #2d5a3f;
+            color: white;
+        }
+        
+        .quick-btn.followup {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+        
+        .quick-btn.followup:hover {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .quick-btn.clear-btn {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #c62828;
+            margin-right: auto;
+        }
+        
+        .quick-btn.clear-btn:hover {
+            background: #f44336;
+            color: white;
+        }
+
+        /* Markdown-like formatting */
+        .message-content strong {
+            font-weight: bold;
+        }
+        
+        .message-content em {
+            font-style: italic;
+        }
+        
+        .tool-result {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🌱 مساعد الزراعة الذكية</h1>
+            <p>أسألني عن رعاية النباتات - أتذكر محادثتنا! 💬</p>
+            <div class="header-info">
+                <span class="status-badge" id="statusBadge">● متصل</span>
+                <span class="session-info" id="sessionInfo">جلسة جديدة</span>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    أهلاً وسهلاً! 🌱 أنا مساعد الزراعة الذكية. كيف يمكنني مساعدتك اليوم في رعاية نباتاتك؟
+                </div>
+                <span class="message-time">الآن</span>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-row">
+                <input type="text" id="messageInput" placeholder="اكتب سؤالك هنا..." autocomplete="off">
+                <button id="sendBtn">إرسال</button>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="sendQuickMessage('كيف أعتني بنبات الطماطم؟')">🍅 الطماطم</button>
+                <button class="quick-btn" onclick="sendQuickMessage('كيف أعتني بنبات الياسمين؟')">🌸 الياسمين</button>
+                <button class="quick-btn" onclick="sendQuickMessage('ما هي أعراض البياض الدقيقي؟')">🔬 الأمراض</button>
+                <button class="quick-btn" onclick="sendQuickMessage('كم مرة يجب أن أسقي النباتات؟')">💧 الري</button>
+            </div>
+            
+            <div class="quick-actions" style="margin-top: 8px;">
+                <span style="font-size: 0.8rem; color: #666; margin-left: 10px;">أسئلة متابعة:</span>
+                <button class="quick-btn followup" onclick="sendQuickMessage('وماذا عن الإضاءة؟')">☀️ والإضاءة؟</button>
+                <button class="quick-btn followup" onclick="sendQuickMessage('هل هو سام؟')">⚠️ هل هو سام؟</button>
+                <button class="quick-btn followup" onclick="sendQuickMessage('متى أسمده؟')">🌿 التسميد؟</button>
+                <button class="quick-btn clear-btn" onclick="clearConversation()">🗑️ محادثة جديدة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8001/api/v1';
+        let sessionId = null;
+        let messageCount = 0;
+        
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const sessionInfo = document.getElementById('sessionInfo');
+        
+        // Update session info display
+        function updateSessionInfo() {
+            if (sessionId) {
+                sessionInfo.innerHTML = `<span class="message-count">${messageCount}</span> رسالة`;
+            } else {
+                sessionInfo.textContent = 'جلسة جديدة';
+            }
+        }
+        
+        // Format message content (convert markdown-like to HTML)
+        function formatMessage(text) {
+            // Convert **bold** to <strong>
+            text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            // Convert numbered lists
+            text = text.replace(/^\d+\.\s+/gm, '• ');
+            // Clean up extra newlines
+            text = text.replace(/\n{3,}/g, '\n\n');
+            return text;
+        }
+        
+        // Add message to chat
+        function addMessage(content, isUser = false, toolResults = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const formattedContent = formatMessage(content);
+            
+            let html = `
+                <div class="message-content">${formattedContent}</div>
+                <span class="message-time">${new Date().toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})}</span>
+            `;
+            
+            if (toolResults && toolResults.length > 0) {
+                html += '<div class="tool-result">';
+                toolResults.forEach(result => {
+                    html += `<div>🔧 ${result.tool_name_ar}: ${result.message_ar}</div>`;
+                });
+                html += '</div>';
+            }
+            
+            messageDiv.innerHTML = html;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Add loading indicator
+        function addLoading() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message bot';
+            loadingDiv.id = 'loadingMessage';
+            loadingDiv.innerHTML = `
+                <div class="message-content loading">
+                    <div class="loading-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    جاري التفكير...
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Remove loading indicator
+        function removeLoading() {
+            const loading = document.getElementById('loadingMessage');
+            if (loading) loading.remove();
+        }
+        
+        // Send message to API
+        async function sendMessage(message) {
+            if (!message.trim()) return;
+            
+            // Add user message
+            addMessage(message, true);
+            messageInput.value = '';
+            sendBtn.disabled = true;
+            addLoading();
+            
+            try {
+                const body = {
+                    message: message,
+                    session_id: sessionId
+                };
+                
+                const response = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+                
+                const data = await response.json();
+                
+                removeLoading();
+                
+                if (response.ok) {
+                    sessionId = data.session_id;
+                    messageCount += 2; // User + Bot
+                    updateSessionInfo();
+                    addMessage(data.content, false, data.tool_results);
+                } else {
+                    addMessage('عذراً، حدث خطأ. يرجى المحاولة مرة أخرى. 🙏', false);
+                }
+                
+            } catch (error) {
+                removeLoading();
+                console.error('Error:', error);
+                addMessage('عذراً، لا يمكن الاتصال بالخادم. تأكد أن الخادم يعمل. 🔌', false);
+            }
+            
+            sendBtn.disabled = false;
+            messageInput.focus();
+        }
+        
+        // Quick message buttons
+        function sendQuickMessage(message) {
+            messageInput.value = message;
+            sendMessage(message);
+        }
+        
+        // Clear conversation and start fresh
+        function clearConversation() {
+            sessionId = null;
+            messageCount = 0;
+            updateSessionInfo();
+            
+            // Clear chat messages
+            chatMessages.innerHTML = `
+                <div class="message bot">
+                    <div class="message-content">
+                        أهلاً وسهلاً! 🌱 أنا مساعد الزراعة الذكية. كيف يمكنني مساعدتك اليوم في رعاية نباتاتك؟
+                    </div>
+                    <span class="message-time">${new Date().toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})}</span>
+                </div>
+            `;
+        }
+        
+        // Event listeners
+        sendBtn.addEventListener('click', () => sendMessage(messageInput.value));
+        
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage(messageInput.value);
+            }
+        });
+        
+        // Check API health on load
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                document.getElementById('statusBadge').textContent = '● متصل';
+                document.getElementById('statusBadge').style.background = '#4CAF50';
+            } catch (error) {
+                document.getElementById('statusBadge').textContent = '● غير متصل';
+                document.getElementById('statusBadge').style.background = '#f44336';
+            }
+        }
+        
+        checkHealth();
+        setInterval(checkHealth, 30000); // Check every 30 seconds
+    </script>
+</body>
+</html>

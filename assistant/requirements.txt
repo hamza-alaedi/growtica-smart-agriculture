@@ -1,0 +1,40 @@
+# Smart Agriculture Chatbot - Requirements
+# Arabic Plant Care Assistant
+
+# === Core Framework ===
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# === LLM Integration ===
+groq>=0.4.0                    # Groq API (Free tier - Llama 3.3 70B)
+openai>=1.12.0                 # Fallback option
+httpx>=0.26.0                  # Async HTTP client
+
+# === RAG System ===
+chromadb>=0.4.22               # Vector database
+sentence-transformers>=2.3.0   # Embeddings (multilingual-e5)
+langchain>=0.1.0               # For text splitting
+langchain-community>=0.0.20
+
+# === Image Processing ===
+pillow>=10.2.0                 # Image handling
+python-magic>=0.4.27           # File type detection
+
+# === Utilities ===
+python-dotenv>=1.0.0           # Environment variables
+aiofiles>=23.2.1               # Async file operations
+orjson>=3.9.0                  # Fast JSON parsing
+
+# === WebSocket Support ===
+websockets>=12.0
+
+# === Logging & Monitoring ===
+loguru>=0.7.2                  # Better logging
+
+# === Testing ===
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+httpx>=0.26.0                  # For testing FastAPI

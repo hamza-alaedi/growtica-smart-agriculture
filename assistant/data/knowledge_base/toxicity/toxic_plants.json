@@ -1,0 +1,49 @@
+{
+    "topic_ar": "النباتات السامة الشائعة",
+    "topic_en": "Common Toxic Plants",
+    "description_ar": "قائمة بالنباتات المنزلية والحدائق السامة التي يجب الحذر منها.",
+    "toxic_plants": [
+        {
+            "name_ar": "الدفنباخية",
+            "name_en": "Dieffenbachia",
+            "toxicity_level": "high",
+            "toxic_to": ["humans", "cats", "dogs"],
+            "symptoms_ar": "تورم الفم واللسان، صعوبة البلع والتنفس، غثيان",
+            "toxic_parts_ar": "جميع أجزاء النبات خاصة الأوراق والساق"
+        },
+        {
+            "name_ar": "الدفلة",
+            "name_en": "Oleander",
+            "toxicity_level": "very_high",
+            "toxic_to": ["humans", "cats", "dogs", "horses"],
+            "symptoms_ar": "اضطرابات قلبية خطيرة، غثيان شديد، قد تكون قاتلة",
+            "toxic_parts_ar": "جميع أجزاء النبات شديدة السمية حتى الدخان من حرقها"
+        },
+        {
+            "name_ar": "الفيلوديندرون",
+            "name_en": "Philodendron",
+            "toxicity_level": "moderate",
+            "toxic_to": ["humans", "cats", "dogs"],
+            "symptoms_ar": "تهيج الفم والحلق، سيلان اللعاب، صعوبة البلع",
+            "toxic_parts_ar": "الأوراق والسيقان"
+        },
+        {
+            "name_ar": "زنبق السلام",
+            "name_en": "Peace Lily",
+            "toxicity_level": "moderate",
+            "toxic_to": ["humans", "cats", "dogs"],
+            "symptoms_ar": "تهيج الفم، قيء، صعوبة البلع",
+            "toxic_parts_ar": "جميع أجزاء النبات"
+        },
+        {
+            "name_ar": "البوتس",
+            "name_en": "Pothos",
+            "toxicity_level": "moderate",
+            "toxic_to": ["humans", "cats", "dogs"],
+            "symptoms_ar": "تهيج الفم والجلد، قيء، إسهال",
+            "toxic_parts_ar": "الأوراق والسيقان"
+        }
+    ],
+    "first_aid_ar": "في حالة ابتلاع نبات سام: اتصل بالإسعاف فوراً، لا تحاول إحداث قيء إلا بتوجيه طبي، اشطف الفم بالماء، احتفظ بعينة من النبات لتحديد العلاج.",
+    "prevention_ar": "ضع النباتات السامة بعيداً عن متناول الأطفال والحيوانات. علّم الأطفال عدم أكل أي نبات. راقب الحيوانات الأليفة حول النباتات."
+}

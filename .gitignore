@@ -1,0 +1,8 @@
+.env
+*.env
+!.env.example
+__pycache__/
+.ipynb_checkpoints/
+*.keras
+assistant/data/chroma_db/
+assistant/logs/
