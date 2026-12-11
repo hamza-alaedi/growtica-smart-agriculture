@@ -56,10 +56,11 @@ the threshold can move towards caution without retraining the vision model.
 
 | Folder | What |
 |---|---|
-| [`assistant/`](assistant) | the Arabic plant-care assistant (FastAPI, agent, RAG). Copy `.env.example` to `.env` and add a Groq API key. With `MOCK_AI_TOOLS=true` the image tools return sample answers, so the assistant runs without the vision services. |
-| [`toxic-plant-classifier/`](toxic-plant-classifier) | inference notebook, class list, toxicity head and threshold. The plant-type model (`toxic-plant-type-model.keras`, 149 MB) is attached to the repository's **Releases**. |
+| [`assistant/`](assistant) | the Arabic plant-care assistant (FastAPI, agent, RAG), with an accuracy evaluation system in [`assistant/evaluation/`](assistant/evaluation). Copy `.env.example` to `.env` and add a Groq API key. With `MOCK_AI_TOOLS=true` the image tools return sample answers, so the assistant runs without the vision services. |
+| [`plant-disease-detection/`](plant-disease-detection) | the disease model: four training experiments (baseline → merged real-world data → PlantDoc fine-tune → robustness), each with its notebooks and results, plus the deployment notebook (CLIP gate + EfficientNet-B4). |
+| [`toxic-plant-classifier/`](toxic-plant-classifier) | inference notebook, class list, toxicity head and threshold, and [`experiments/`](toxic-plant-classifier/experiments): the six experiments that led to the final two-stage model. The plant-type model (`toxic-plant-type-model.keras`, 149 MB) is attached to the repository's **Releases**. |
 
-The plant-disease model and its training notebooks are not included in this repository.
+Datasets and trained weights are not stored in git; each folder's README links the public datasets.
 
 ```bash
 cd assistant
