@@ -116,7 +116,7 @@ smart_agriculture_chatbot/
 │   │   ├── embeddings.py  # Text embeddings
 │   │   ├── knowledge_base.py  # ChromaDB
 │   │   └── retriever.py   # Search interface
-│   ├── agent/             # Chatbot brain
+│   ├── agent/             # intent routing + RAG answers
 │   │   ├── orchestrator.py  # Main logic
 │   │   └── prompts.py     # Arabic prompts
 │   ├── conversation/      # Session management
