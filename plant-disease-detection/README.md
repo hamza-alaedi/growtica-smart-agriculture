@@ -4,7 +4,8 @@ Identifies the disease from a single leaf photo across **38 classes** (14 crops)
 front that rejects photos that are not plants before the classifier runs.
 
 - **Model:** EfficientNet-B4 (PyTorch, ImageNet-pretrained), 224 × 224 input
-- **Data:** a merged set of 111,077 images from NPDD, PlantVillage and PlantDoc (93,269 train / 17,572 validation)
+- **Data:** the project trained on 125K+ images in total; the experiments in this folder use a merged subset of 111,077
+  images from NPDD, PlantVillage and PlantDoc (93,269 train / 17,572 validation)
 - **Result used in the project:** 92.54% accuracy (see the main README)
 
 ## The experiments

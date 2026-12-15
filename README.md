@@ -13,9 +13,9 @@ from a curated agricultural knowledge base.
 
 | Component | What it does | Result (project report) |
 |---|---|---|
-| **Plant-disease detection** | identifies the disease from a leaf photo across 38 classes; EfficientNet-B4 with a CLIP zero-shot filter that rejects photos that are not plants | **92.54%** accuracy on real-world photos, **+35%** over the baseline; trained on **125K+** merged images |
+| **Plant-disease detection** | identifies the disease from a leaf photo across 38 classes; EfficientNet-B4 with a CLIP zero-shot filter that rejects photos that are not plants; experiments in PyTorch and TensorFlow | **92.54%** accuracy on real-world photos, **+35%** over the baseline; trained on **125K+** images |
 | **Toxic-plant classifier** | a two-stage model: a plant-type network, then a toxicity decision on top of its outputs | **87.53%** accuracy, **94.41%** AUC, with **85% fewer parameters** than the full model |
-| **Arabic plant-care assistant** | an agent that routes each question to the right tool and answers from a knowledge base with retrieval-augmented generation | **75%** factual accuracy over **500+** knowledge documents |
+| **Arabic plant-care assistant** | routes each question to the right tool (keyword-based intent rules) and answers from a knowledge base with retrieval-augmented generation | **75%** factual accuracy over **500+** knowledge documents |
 | **Plant-life analysis** | turns sensor readings (temperature, humidity, soil moisture, light, pH) into care advice | rule-based thresholds |
 
 ## How it works
@@ -23,7 +23,7 @@ from a curated agricultural knowledge base.
 ```mermaid
 flowchart LR
   APP[Mobile app] --> API[Assistant API<br/>FastAPI]
-  API --> AG[Agent<br/>intent → tool routing]
+  API --> AG[Router<br/>keyword intent → tool]
   AG --> T1[Plant identification]
   AG --> T2[Disease detection<br/>EfficientNet-B4 + CLIP filter]
   AG --> T3[Toxic-plant classifier<br/>two-stage]
@@ -45,7 +45,7 @@ the threshold can move towards caution without retraining the vision model.
 
 ### The assistant (code in this repository)
 - **FastAPI** service with sessions and conversation history.
-- **Agent:** detects the user's intent and calls the right tool — identification, disease, toxicity, sensor analysis —
+- **Tool routing:** keyword rules detect the user's intent and call the right tool — identification, disease, toxicity, sensor analysis —
   then lets the language model explain the result in Arabic.
 - **RAG:** knowledge documents (plants, care guides, diseases, toxicity) are chunked (500 characters, 100 overlap),
   embedded with `intfloat/multilingual-e5-base` and stored in ChromaDB; the top 5 chunks above a relevance score of
@@ -56,7 +56,7 @@ the threshold can move towards caution without retraining the vision model.
 
 | Folder | What |
 |---|---|
-| [`assistant/`](assistant) | the Arabic plant-care assistant (FastAPI, agent, RAG), with an accuracy evaluation system in [`assistant/evaluation/`](assistant/evaluation). Copy `.env.example` to `.env` and add a Groq API key. With `MOCK_AI_TOOLS=true` the image tools return sample answers, so the assistant runs without the vision services. |
+| [`assistant/`](assistant) | the Arabic plant-care assistant (FastAPI, tool routing, RAG), with an accuracy evaluation system in [`assistant/evaluation/`](assistant/evaluation). Copy `.env.example` to `.env` and add a Groq API key. With `MOCK_AI_TOOLS=true` the image tools return sample answers, so the assistant runs without the vision services. |
 | [`plant-disease-detection/`](plant-disease-detection) | the disease model: four training experiments (baseline → merged real-world data → PlantDoc fine-tune → robustness), each with its notebooks and results, plus the deployment notebook (CLIP gate + EfficientNet-B4). |
 | [`toxic-plant-classifier/`](toxic-plant-classifier) | inference notebook, class list, toxicity head and threshold, and [`experiments/`](toxic-plant-classifier/experiments): the six experiments that led to the final two-stage model. The plant-type model (`toxic-plant-type-model.keras`, 149 MB) is attached to the repository's **Releases**. |
 
